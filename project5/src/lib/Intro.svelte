@@ -1,24 +1,10 @@
 <script lang="ts">
-    const imgs = [
-        'intro/0.png',
-        'intro/1.png',
-        'intro/2.png',
-        'intro/3.png',
-    ]
-
-    let imgIndex: number = 0;
-    const next = () => {
-        imgIndex++;
-    }
+    import { imgIndex } from './StateLayer.svelte.ts'
+    let img = $derived(`intro/${imgIndex.value}.png`)
 </script>
 
-    {#each imgs as photo, i}
-        {#if i == imgIndex}
-            <img src={photo} />
-        {/if}
-    {/each}
-
-<button type="button" onclick={next}>
+<img src = {img} />
+<button type="button" onclick={() => imgIndex.increment()}>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 </button>
 
