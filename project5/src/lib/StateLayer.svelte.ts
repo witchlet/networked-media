@@ -2,7 +2,7 @@ export const buttonPresses = $state({
     val: -1,
     increment() {
         this.val++;
-        random.random(9);
+        random.random(15);
     },
 })
 
