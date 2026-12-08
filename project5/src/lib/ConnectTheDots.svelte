@@ -3,22 +3,22 @@
     import patterns from '../assets/DotsPatterns.json'
 </script>
 
-<div>
-    {#if buttonPresses.val >= 4}
-        {#each patterns.coordinates as xy}
-            <input type="radio" class="radio" name="pattern" style="left: {xy[0]}px; top: {xy[1]}px">
+{#if buttonPresses.val >= 4}
+    {#each patterns.coordinates as pattern, i}
+        {#each pattern as xy, j}
+            <input
+                type="radio"
+                class="radio"
+                name="{i.toString()}"
+                style:left="{xy[0]}px"
+                style:top="{xy[1]}px"
+            >
         {/each}
-    {/if}
-</div>
+    {/each}
+{/if}
 
 <style>
-    div {
-        position: absolute;
-        width: 100vw;
-        height: 100vh;
-    }
-
     .radio {
-        position: relative;
+        position: absolute;
     }
 </style>
