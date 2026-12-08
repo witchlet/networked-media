@@ -3,13 +3,15 @@
     let img = $derived(`intro/${buttonPresses.val}.png`)
 </script>
 
-{#if buttonPresses.val < 4 && buttonPresses.val >= 0}
-    <img src = {img} />
-{/if}
+{#if buttonPresses.val < 4}
+    {#if buttonPresses.val >= 0}
+        <img src = {img} />
+    {/if}
 
-<button type="button" onclick={() => buttonPresses.increment()}>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</button>
+    <button type="button" onclick={() => buttonPresses.increment()}>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </button>
+{/if}
 
 <style>
     img {
