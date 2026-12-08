@@ -1,10 +1,13 @@
 <script lang="ts">
-    import { imgIndex } from './StateLayer.svelte.ts'
-    let img = $derived(`intro/${imgIndex.value}.png`)
+    import { buttonPresses } from './StateLayer.svelte.ts'
+    let img = $derived(`intro/${buttonPresses.val}.png`)
 </script>
 
-<img src = {img} />
-<button type="button" onclick={() => imgIndex.increment()}>
+{#if buttonPresses.val < 4 && buttonPresses.val >= 0}
+    <img src = {img} />
+{/if}
+
+<button type="button" onclick={() => buttonPresses.increment()}>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 </button>
 
@@ -28,7 +31,7 @@
         transition: border-color 0.3s;
 
         &:hover {
-            border-color: #dddacd;
+            border-color: #eeeeee;
         }
     }
 </style>

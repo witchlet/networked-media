@@ -1,6 +1,14 @@
-export let imgIndex = $state({
-    value: 0,
+export const buttonPresses = $state({
+    val: -1,
     increment() {
-        this.value++;
+        this.val++;
+        random.random(9);
     },
+})
+
+export const random = $state({
+    val: -1,
+    random(max: number) {
+        this.val = Math.floor(Math.random() * max);
+    }
 })
