@@ -1,4 +1,4 @@
-const num_audio = 15;
+export const num_audio = 15;
 const audioHasBeenPicked = Array(num_audio).fill(false);
 
 export const buttonPresses = $state({
