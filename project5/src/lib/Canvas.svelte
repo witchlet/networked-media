@@ -16,7 +16,7 @@
             console.log(ctx);
             ctx.beginPath();
             ctx.moveTo(last_pos[0], last_pos[1]);
-            ctx.lineTo(pos[0] + 8, pos[1] + 8);
+            ctx.lineTo(pos[0] + 8, pos[1] + 8); //NO IDEA WHY ITS OFFSET LOL
             ctx.stroke();
         }
         last_pos = [pos[0] + 8, pos[1] + 8];
