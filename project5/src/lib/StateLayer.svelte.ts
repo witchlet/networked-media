@@ -1,5 +1,6 @@
 export const num_audio = 15;
-export const num_patterns = 6;
+import DotsPatterns from '../assets/DotsPatterns.json';
+export const num_patterns = DotsPatterns.coordinates.length;
 const audioHasBeenPicked = Array(num_audio).fill(false);
 
 export const buttonPresses = $state({

@@ -8,10 +8,9 @@
         canvas.height = innerHeight;
     })
 
-    let last_pos = [-1, -1];
+    let last_pos = [pos[0] + 8, pos[1] + 8];
     $effect(() => {
         if (last_pos[0] != -1) {
-            // console.log("ITS HAPPENING!!!");
             console.log(`pos: ${pos}, last_pos: ${last_pos}`);
             console.log(ctx);
             ctx.beginPath();

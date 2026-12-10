@@ -1,9 +1,9 @@
 <script lang="ts">
-    import { buttonPresses, num_audio } from './StateLayer.svelte.ts';
+    import { buttonPresses, num_patterns } from './StateLayer.svelte.ts';
     import DotsPatterns from '../assets/DotsPatterns.json';
     import Canvas from './Canvas.svelte';
 
-    let positions = $state(Array.from({ length: 6}, () => [-1, -1]));
+    let positions = $state(Array.from({ length: num_patterns}, (_, i: number) => [DotsPatterns.coordinates[i][0][0], DotsPatterns.coordinates[i][0][1]]));
     function drawLine(pattern_index: number, newPos: number[]) {
         positions[pattern_index] = [newPos[0], newPos[1]];
     }
@@ -12,12 +12,6 @@
 {#each positions as position}
     <Canvas pos={position} />
 {/each}
-<!-- <Canvas pos={positions[0]} /> -->
-<!-- <Canvas pos={positions[1]} /> -->
-<!-- <Canvas pos={positions[2]} /> -->
-<!-- <Canvas pos={positions[3]} /> -->
-<!-- <Canvas pos={positions[4]} /> -->
-<!-- <Canvas pos={positions[5]} /> -->
 
 {#if buttonPresses.val >= 4}
     {#each DotsPatterns.coordinates as pattern, i}
