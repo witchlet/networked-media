@@ -13,14 +13,12 @@
         }
     }
 
-    // console.log(DotsPatterns.coordinates.flat(2));
-
     let vw = window.innerWidth; // i don't want this to dynamically change
     let vh = window.innerHeight; // i don't want this to dynamically change
 
     let positions = $state(Array.from({ length: num_patterns}, (_, i: number) => [DotsPatterns.coordinates[i][0][0], DotsPatterns.coordinates[i][0][1]]));
     function drawLine(pattern_index: number, newPos: number[]) {
-        // positions[pattern_index] = [newPos[0], newPos[1]];
+        positions[pattern_index] = [newPos[0], newPos[1]];
     }
 </script>
 
@@ -31,14 +29,16 @@
 {#if buttonPresses.val >= 4}
     {#each {length: vw / 20}, i}
         {#each {length: vh / 20}, j}           
+            {#if Number(dotIsPartOfPattern([i, j], i)) != 0}
                 <input
                     type="radio"
                     class="radio"
                     name={dotIsPartOfPattern([i, j], i)}
                     style:left="{i * 20}px"
                     style:top="{j * 20}px"
-                    onclick={() => console.log(this.name)}
+                    onclick={() => drawLine(i, [i * 20, j * 20])}
                 />
+            {/if}
         {/each}
     {/each}
 {/if}
